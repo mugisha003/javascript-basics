@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My JavaScript Project - Mugisha Denis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                        'mono': ['Roboto Mono', 'monospace'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.3s ease-in',
+                        'slide-down': 'slideDown 0.3s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideDown: {
+                            '0%': { transform: 'translateY(-10px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .calc-display { font-family: 'Roboto Mono', monospace; }
+        .card-shadow {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .btn-hover:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        .calc-btn:active {
+            transform: scale(0.98);
+        }
+        .todo-item {
+            transition: all 0.3s ease;
+        }
+        .todo-item:hover {
+            transform: translateX(4px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-blue-600 text-white py-8 px-4 shadow-lg">
+        <div class="container mx-auto max-w-6xl text-center">
+            <h1 class="text-4xl font-bold mb-3" style="font-family: 'Poppins', sans-serif;">My JavaScript Learning Project</h1>
+            <p class="text-xl mb-2">Mugisha Denis - Student ID: 25RP01154</p>
+            <p class="text-base text-blue-100">RP Tumba College • Front End Development</p>
+            <p class="text-base text-blue-100 mb-4">Assignment for Lecturer Nyonshuti Yves</p>
+            <div class="inline-block bg-blue-700 px-6 py-3 rounded-full">
+                <span class="font-medium">JavaScript Fundamentals Practice</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Learning Goals -->
+        <section class="mb-10">
+            <div class="bg-white rounded-lg shadow-md p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center" style="font-family: 'Poppins', sans-serif;">What I'm Learning</h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="text-center p-6 bg-blue-50 rounded-lg border border-blue-200">
+                        <div class="w-16 h-16 bg-blue-500 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-semibold text-gray-800 mb-2 text-lg">Event Handling</h3>
+                        <p class="text-gray-600">Learning to handle user interactions and make things respond to clicks</p>
+                    </div>
+                    <div class="text-center p-6 bg-green-50 rounded-lg border border-green-200">
+                        <div class="w-16 h-16 bg-green-500 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-semibold text-gray-800 mb-2 text-lg">DOM Manipulation</h3>
+                        <p class="text-gray-600">Creating and updating HTML elements with JavaScript</p>
+                    </div>
+                    <div class="text-center p-6 bg-yellow-50 rounded-lg border border-yellow-200">
+                        <div class="w-16 h-16 bg-yellow-500 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-semibold text-gray-800 mb-2 text-lg">Data Storage</h3>
+                        <p class="text-gray-600">Saving data so it doesn't disappear when you refresh the page</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Container -->
+        <div class="space-y-8 mb-10">
+            
+            <!-- Calculator Section -->
+            <section class="bg-white rounded-lg shadow-md p-8">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 bg-blue-500 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-2" style="font-family: 'Poppins', sans-serif;">Calculator Project</h2>
+                    <p class="text-gray-600">A working calculator with keyboard support</p>
+                </div>
+                
+                <!-- Calculator Display -->
+                <div class="bg-gray-900 rounded-lg p-4 mb-6 max-w-md mx-auto">
+                    <div id="calculator-display" class="calc-display text-right text-3xl text-green-400 min-h-[60px] flex items-center justify-end">0</div>
+                </div>
+                
+                <!-- Calculator Buttons -->
+                <div class="grid grid-cols-4 gap-3 max-w-md mx-auto">
+                    <button class="calc-btn bg-gray-600 hover:bg-gray-700 text-white font-semibold py-4 rounded-lg btn-hover transition-all duration-200" data-action="delete">⌫</button>
+                    <button class="calc-btn bg-blue-500 hover:bg-blue-600 text-white font-semibold py-4 rounded-lg btn-hover transition-all duration-200" data-action="operator" data-value="/">÷</button>
+                    <button class="calc-btn bg-blue-500 hover:bg-blue-600 text-white font-semibold py-4 rounded-lg btn-hover transition-all duration-200" data-action="operator" data-value="*">×</button>
+                    <button class="calc-btn bg-red-500 hover:bg-red-600 text-white font-semibold py-4 rounded-lg btn-hover transition-all duration-200" data-action="clear">C</button>
+                    
+                    <button class="calc-btn bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-4 rounded-lg btn-hover transition-all duration-200" data-action="number" data-value="7">7</button>
+                    <button class="calc-btn bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-4 rounded-lg btn-hover transition-all duration-200" data-action="number" data-value="8">8</button>
+                    <button class="calc-btn bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-4 rounded-lg btn-hover transition-all duration-200" data-action="number" data-value="9">9</button>
+                    <button class="calc-btn bg-blue-500 hover:bg-blue-600 text-white font-semibold py-4 rounded-lg btn-hover transition-all duration-200" data-action="operator" data-value="-">−</button>
+                    
+                    <button class="calc-btn bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-4 rounded-lg btn-hover transition-all duration-200" data-action="number" data-value="4">4</button>
+                    <button class="calc-btn bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-4 rounded-lg btn-hover transition-all duration-200" data-action="number" data-value="5">5</button>
+                    <button class="calc-btn bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-4 rounded-lg btn-hover transition-all duration-200" data-action="number" data-value="6">6</button>
+                    <button class="calc-btn bg-blue-500 hover:bg-blue-600 text-white font-semibold py-4 rounded-lg btn-hover transition-all duration-200" data-action="operator" data-value="+">+</button>
+                    
+                    <button class="calc-btn bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-4 rounded-lg btn-hover transition-all duration-200" data-action="number" data-value="1">1</button>
+                    <button class="calc-btn bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-4 rounded-lg btn-hover transition-all duration-200" data-action="number" data-value="2">2</button>
+                    <button class="calc-btn bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-4 rounded-lg btn-hover transition-all duration-200" data-action="number" data-value="3">3</button>
+                    <button class="calc-btn bg-green-500 hover:bg-green-600 text-white font-semibold py-4 rounded-lg btn-hover transition-all duration-200 row-span-2" data-action="equals">=</button>
+                    
+                    <button class="calc-btn bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-4 rounded-lg btn-hover transition-all duration-200 col-span-2" data-action="number" data-value="0">0</button>
+                    <button class="calc-btn bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-4 rounded-lg btn-hover transition-all duration-200" data-action="decimal">.</button>
+                </div>
+                
+                <div class="mt-6 p-3 bg-blue-50 rounded-lg max-w-md mx-auto">
+                    <p class="text-sm text-blue-800 text-center">
+                        <strong>Tip:</strong> Try using your keyboard for faster calculations!
+                    </p>
+                </div>
+            </section>
+
+            <!-- Todo List Section -->
+            <section class="bg-white rounded-lg shadow-md p-8">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 bg-green-500 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-2" style="font-family: 'Poppins', sans-serif;">Todo List Project</h2>
+                    <p class="text-gray-600">Task manager that saves your work</p>
+                </div>
+                
+                <!-- Todo Form -->
+                <form id="todo-form" class="mb-6 max-w-md mx-auto">
+                    <div class="space-y-3">
+                        <input 
+                            type="text" 
+                            id="todo-input" 
+                            placeholder="What needs to be done today?" 
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all"
+                            style="font-family: 'Poppins', sans-serif;"
+                        >
+                        <button 
+                            type="submit" 
+                            class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold px-6 py-3 rounded-lg btn-hover transition-all duration-200"
+                            style="font-family: 'Poppins', sans-serif;"
+                        >
+                            Add Task
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Filter Buttons -->
+                <div class="flex justify-center gap-2 mb-4 max-w-md mx-auto">
+                    <button class="filter-btn px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-lg text-sm font-medium transition-all duration-200" style="font-family: 'Poppins', sans-serif;" data-filter="all">All Tasks</button>
+                    <button class="filter-btn px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-lg text-sm font-medium transition-all duration-200" style="font-family: 'Poppins', sans-serif;" data-filter="active">Active</button>
+                    <button class="filter-btn px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-lg text-sm font-medium transition-all duration-200" style="font-family: 'Poppins', sans-serif;" data-filter="completed">Done</button>
+                </div>
+                
+                <!-- Task Counter -->
+                <div class="mb-4 p-3 bg-green-50 rounded-lg max-w-md mx-auto">
+                    <p class="text-sm text-green-800 text-center" style="font-family: 'Poppins', sans-serif;">
+                        <span id="active-count">0</span> tasks left to complete
+                    </p>
+                </div>
+                
+                <!-- Todo List -->
+                <div id="todo-list" class="space-y-3 max-h-80 overflow-y-auto max-w-md mx-auto">
+                    <!-- Todos will be added here -->
+                </div>
+            </section>
+        </div>
+
+        <!-- Project Info -->
+        <section class="bg-white rounded-lg shadow-md p-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center" style="font-family: 'Poppins', sans-serif;">About This Project</h2>
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div>
+                    <h3 class="font-semibold text-gray-800 mb-3 text-lg">What I Built</h3>
+                    <ul class="text-gray-600 space-y-2" style="font-family: 'Poppins', sans-serif;">
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Working calculator with keyboard support
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Todo list that saves your tasks automatically
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Both projects work together on one page
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Responsive design for mobile phones
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Clean, simple interface with good colors
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-gray-800 mb-3 text-lg">Technologies Used</h3>
+                    <ul class="text-gray-600 space-y-2" style="font-family: 'Poppins', sans-serif;">
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                            HTML5 for structure
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                            Tailwind CSS for styling
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                            Vanilla JavaScript (no frameworks)
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                            LocalStorage for saving data
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 mr-2 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                            Google Fonts for better typography
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-lg font-semibold mb-2" style="font-family: 'Poppins', sans-serif;">Created by Mugisha Denis</p>
+            <p class="text-gray-400 mb-1">Student ID: 25RP01154</p>
+            <p class="text-gray-400 mb-1">RP Tumba College • Front End Development</p>
+            <p class="text-gray-400 mb-4">Assignment for Lecturer Nyonshuti Yves</p>
+            <div class="pt-4 border-t border-gray-700">
+                <p class="text-sm text-gray-500" style="font-family: 'Poppins', sans-serif;">JavaScript Learning Project © 2024</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
